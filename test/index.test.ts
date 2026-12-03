@@ -6,37 +6,37 @@ import sampleWebcolors from "./fixtures/sampleWebcolors";
 test("Test Init - no parameter, returns default value", () => {
   const color = new Color();
   expect(color.toRgb()).to.deep.equal({ r: 0, g: 0, b: 0, a: 1 });
-  expect(color.ok).to.be.true;
+  expect(color.ok).to.equal(true);
 });
 test("Test Init - empty string, returns default value", () => {
   const color = new Color("");
   expect(color.toRgb()).to.deep.equal({ r: 0, g: 0, b: 0, a: 1 });
-  expect(color.ok).be.true;
+  expect(color.ok).to.equal(true);
 });
 test('Test Init - invalid value "wombat", returns default value', () => {
   const color = new Color("wombat");
   expect(color.toRgb()).to.deep.equal({ r: 0, g: 0, b: 0, a: 1 });
-  expect(color.ok).to.be.false;
+  expect(color.ok).to.equal(false);
 });
 test("Test Init - incomplete value, returns default value", () => {
   const color = new Color("rgb 255 0");
   expect(color.toRgb()).to.deep.equal({ r: 0, g: 0, b: 0, a: 1 });
-  expect(color.ok).to.be.false;
+  expect(color.ok).to.equal(false);
 });
 test("Test Init - additional value, returns parsed value", () => {
   const color = new Color("rgb 255 0 0 0.5 0");
   expect(color.toRgb()).to.deep.equal({ r: 255, g: 0, b: 0, a: 0.5 });
-  expect(color.ok).to.be.true;
+  expect(color.ok).to.equal(true);
 });
 test('Test Init - "transparent" value, returns special value', () => {
   const color = new Color("transparent");
   expect(color.toRgb()).to.deep.equal({ r: 0, g: 0, b: 0, a: 0 });
-  expect(color.ok).to.be.true;
+  expect(color.ok).to.equal(true);
 });
 test('Test Init - "initial" value, returns default value', () => {
   const color = new Color("initial");
   expect(color.toRgb()).to.deep.equal({ r: 0, g: 0, b: 0, a: 1 });
-  expect(color.ok).to.be.true;
+  expect(color.ok).to.equal(true);
 });
 test("Test Init - web safe color, returns computed style value", () => {
   const red = new Color("red");
@@ -49,12 +49,12 @@ test("Test Init - web safe color, returns computed style value", () => {
 test('Test Init - "number" is converted to HEX, returns converted value', () => {
   const color = new Color("069");
   expect(color.toRgb()).deep.equal({ r: 0, g: 102, b: 153, a: 1 });
-  expect(color.ok).to.be.true;
+  expect(color.ok).to.equal(true);
 });
 test('Test Init - HEX value without "#" char, returns converted value', () => {
   const color = new Color("f00");
   expect(color.toRgb()).to.deep.equal({ r: 255, g: 0, b: 0, a: 1 });
-  expect(color.ok).to.be.true;
+  expect(color.ok).to.equal(true);
 });
 test("Test Init - set specific format", () => {
   expect(new Color("rgb 255 0 0", "hex").toString()).to.equal("#ff0000");
@@ -394,25 +394,25 @@ test("Color Object to HWB Object", () => {
 test("RegExp test - CSS3 values outside boundaries", () => {
   const alpha = new Color("rgba(255,0,255,-5)");
   expect(alpha.toRgb()).to.deep.equal({ r: 255, g: 0, b: 255, a: 1 });
-  expect(alpha.ok).to.be.true;
+  expect(alpha.ok).to.equal(true);
   const alpha1 = new Color("rgb(255 0 255 / 110%)");
   expect(alpha1.toRgb()).to.deep.equal({ r: 255, g: 0, b: 255, a: 1 });
-  expect(alpha1.ok).to.be.true;
+  expect(alpha1.ok).to.equal(true);
   const rgb = new Color("rgb(256,265,-1)");
   expect(rgb.toRgb()).to.deep.equal({ r: 255, g: 255, b: 0, a: 1 });
-  expect(rgb.ok).to.be.true;
+  expect(rgb.ok).to.equal(true);
   const hsl = new Color("hsl(361,-102,101)");
   expect(hsl.toRgb()).to.deep.equal({ r: 255, g: 255, b: 255, a: 1 });
-  expect(hsl.ok).to.be.true;
+  expect(hsl.ok).to.equal(true);
   const hsl2 = new Color("hsl(361,1.0,101)");
   expect(hsl2.toRgb()).to.deep.equal({ r: 255, g: 255, b: 255, a: 1 });
-  expect(hsl2.ok).to.be.true;
+  expect(hsl2.ok).to.equal(true);
   const hsv = new Color("hsv(-361,102,-101)");
   expect(hsv.toRgb()).to.deep.equal({ r: 0, g: 0, b: 0, a: 1 });
-  expect(hsv.ok).to.be.true;
+  expect(hsv.ok).to.equal(true);
   const hwb = new Color("hwb(-360,-3,-0.5)");
   expect(hwb.toRgb()).to.deep.equal({ r: 255, g: 0, b: 0, a: 1 });
-  expect(hwb.ok).to.be.true;
+  expect(hwb.ok).to.equal(true);
 });
 test("RegExp test - CSS3/CSS4 abnormal value spacing", () => {
   expect(new Color(" rgb( 255, 0,  0,   0.5 ) ").toRgb()).to.deep.equal({
@@ -816,9 +816,9 @@ test("Testing Web Colors", () => {
     const color = new Color(c.name);
     const { h, s, v } = color.toHsv();
     expect(color.originalInput).to.equal(c.name);
-    expect(color.ok).to.be.true;
-    expect(color.luminance).to.be.finite;
-    expect(color.brightness).to.be.finite;
+    expect(color.ok).to.equal(true);
+    expect(Number.isFinite(color.luminance)).to.equal(true);
+    expect(Number.isFinite(color.brightness)).to.equal(true);
     expect(color.toRgbString()).to.equal(c.rgb);
     expect(color.toHexString()).to.equal(c.hex);
     expect(color.toHwbString()).to.equal(c.hwb);
@@ -900,8 +900,8 @@ test("Test grey tints with all formats", () => {
 
 const color = new Color("rgb(255,0,0)");
 test("Test Color Getters", () => {
-  expect(color.isValid).to.be.true;
-  expect(color.isDark).to.be.true;
+  expect(color.isValid).to.equal(true);
+  expect(color.isDark).to.equal(true);
   expect(roundPart(color.brightness)).to.equal(76);
   expect(color.luminance).to.equal(0.2126);
 });

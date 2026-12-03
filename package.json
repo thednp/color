@@ -43,7 +43,7 @@
     "test:watch": "vpr pre-test && vp test watch",
     "bench": "vpr build && vp test bench --run --reporter=json --outputFile=bench/results.json && vpx scripts/update-bench.mjs",
     "dev": "vpx vite serve experiments --port 3000",
-    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build",
+    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vp check",
     "clean-coverage": "rm -rf coverage .nyc_output",
     "format": "vp fmt src",
     "lint": "vpr lint:types && vpr lint:ts",

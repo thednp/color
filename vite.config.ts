@@ -22,12 +22,12 @@ export default defineConfig({
     "*": "vp check --fix",
   },
   fmt: {
-    ignorePatterns: ["bench/fixtures/**"],
+    ignorePatterns: ["bench/fixtures/**", "dist/**"],
   },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
-    ignorePatterns: ["bench/fixtures/**"],
+    ignorePatterns: ["bench/fixtures/**", "dist/**"],
     options: { typeAware: true, typeCheck: true },
   },
   test: {

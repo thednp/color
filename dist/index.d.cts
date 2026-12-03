@@ -1,8 +1,8 @@
 /*!
- * Color CJS v2.0.0 (http://github.com/thednp/color)
- * Copyright 2022-2026 © thednp
- * Licensed under MIT (https://github.com/thednp/color/blob/main/LICENSE)
- */
+* Color CJS v2.0.0 (http://github.com/thednp/color)
+* Copyright 2022-2026 © thednp
+* Licensed under MIT (https://github.com/thednp/color/blob/main/LICENSE)
+*/
 /**
  * Rounds a color component to an integer.
  *
@@ -24,10 +24,7 @@ declare const isNonColor: <T extends string>(str: T) => boolean;
  * @param inst - Reference object whose keys define a color family.
  * @returns Whether `obj` contains all reference keys.
  */
-declare const isColorType: <T extends Record<string, number | string>>(
-  obj: unknown,
-  inst: T,
-) => obj is T;
+declare const isColorType: <T extends Record<string, number | string>>(obj: unknown, inst: T) => obj is T;
 /**
  * Detects decimal `1` so it can be treated as `100%`.
  *
@@ -238,13 +235,7 @@ declare const rgbToHex: (r: number, g: number, b: number, allow3Char?: boolean) 
  * @param allow4Char - Allow 4-digit shorthand when all digit pairs repeat.
  * @returns 4, 6, or 8 hexadecimal digits without a leading `#`.
  */
-declare const rgbaToHex: (
-  r: number,
-  g: number,
-  b: number,
-  a: number,
-  allow4Char?: boolean,
-) => string;
+declare const rgbaToHex: (r: number, g: number, b: number, a: number, allow4Char?: boolean) => string;
 /** Input-friendly RGBA values. */
 interface RGBALike {
   /** Red as a number in `[0, 255]` or a percentage. */
@@ -347,15 +338,9 @@ interface LCHALike {
  * @param input - CSS Color 3 or CSS Color 4 color string.
  * @returns Parsed color values with format and parsing metadata.
  */
-declare const stringInputToObject: (
-  input?: string,
-) => RGBALike | HSLALike | HSVALike | HWBALike | LabALike | LCHALike | OKLabALike | OKLCHALike;
+declare const stringInputToObject: (input?: string) => RGBALike | HSLALike | HSVALike | HWBALike | LabALike | LCHALike | OKLabALike | OKLCHALike;
 /** All CSS string and object forms accepted by the `Color` constructor. */
-type ColorInputTypes =
-  | string
-  | Partial<
-      RGBALike | HSVALike | HSLALike | HWBALike | LabALike | LCHALike | OKLabALike | OKLCHALike
-    >;
+type ColorInputTypes = string | Partial<RGBALike | HSVALike | HSLALike | HWBALike | LabALike | LCHALike | OKLabALike | OKLCHALike>;
 /** An RGB colour with alpha, with all values normalized to `[0, 1]`. */
 interface RGBA extends RGB {
   /** Alpha in `[0, 1]`. */
@@ -376,20 +361,7 @@ interface RGBAObject extends RGBA {
  */
 declare const inputToRGB: (input?: ColorInputTypes) => RGBAObject;
 /** Supported output-format identifiers accepted by the `Color` constructor. */
-type ColorFormats =
-  | "rgb"
-  | "hex"
-  | "hex3"
-  | "hex4"
-  | "hex6"
-  | "hex8"
-  | "hsl"
-  | "hsv"
-  | "hwb"
-  | "lab"
-  | "lch"
-  | "oklab"
-  | "oklch";
+type ColorFormats = "rgb" | "hex" | "hex3" | "hex4" | "hex6" | "hex8" | "hsl" | "hsv" | "hwb" | "lab" | "lch" | "oklab" | "oklch";
 /** An HSL colour with alpha, with all values normalized to `[0, 1]`. */
 interface HSLA extends HSL {
   /** Alpha in `[0, 1]`. */
@@ -793,33 +765,5 @@ export default class Color {
    */
   toString(allowShort?: boolean): string;
 }
-export type {
-  ColorFormats,
-  ColorInputTypes,
-  HSL,
-  HSLA,
-  HSLALike,
-  HSV,
-  HSVA,
-  HSVALike,
-  HWB,
-  HWBA,
-  HWBALike,
-  LCH,
-  LCHA,
-  LCHALike,
-  Lab,
-  LabA,
-  LabALike,
-  OKLCH,
-  OKLCHA,
-  OKLCHALike,
-  OKLab,
-  OKLabA,
-  OKLabALike,
-  RGB,
-  RGBA,
-  RGBALike,
-  RGBAObject,
-};
+export type { ColorFormats, ColorInputTypes, HSL, HSLA, HSLALike, HSV, HSVA, HSVALike, HWB, HWBA, HWBALike, LCH, LCHA, LCHALike, Lab, LabA, LabALike, OKLCH, OKLCHA, OKLCHALike, OKLab, OKLabA, OKLabALike, RGB, RGBA, RGBALike, RGBAObject };
 //# sourceMappingURL=index.d.cts.map
