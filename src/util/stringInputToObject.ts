@@ -9,14 +9,20 @@ import type { RGBALike } from "../interface/rgbaLike.ts";
 import type { HSLALike } from "../interface/hslaLike.ts";
 import type { HWBALike } from "../interface/hwbaLike.ts";
 import type { HSVALike } from "../interface/hsvaLike.ts";
+import type { OKLabALike } from "../interface/oklabALike.ts";
+import type { OKLCHALike } from "../interface/oklchALike.ts";
+import type { LabALike } from "../interface/labALike.ts";
+import type { LCHALike } from "../interface/lchALike.ts";
 
 /**
- * Permissive string parsing. Take in a number of formats, and output an object
- * based on detected format. Returns {r,g,b} or {h,s,l} or {h,s,v}
+ * Parses a CSS color string into a format-specific, input-friendly object.
+ *
+ * @param input - CSS Color 3 or CSS Color 4 color string.
+ * @returns Parsed color values with format and parsing metadata.
  */
 const stringInputToObject = (
   input?: string,
-): RGBALike | HSLALike | HSVALike | HWBALike => {
+): RGBALike | HSLALike | HSVALike | HWBALike | LabALike | LCHALike | OKLabALike | OKLCHALike => {
   const color: string = String(input).trim().toLowerCase();
 
   if (isColorName(color)) {
@@ -34,6 +40,58 @@ const stringInputToObject = (
       b: 0,
       a,
       format: "rgb",
+      ok: true,
+    };
+  }
+
+  const lab = matchers.lab.exec(color);
+  if (lab) {
+    const [, l, a, b, alpha] = lab;
+    return {
+      l,
+      a,
+      b,
+      alpha: alpha ?? 1,
+      format: "lab",
+      ok: true,
+    };
+  }
+
+  const lch = matchers.lch.exec(color);
+  if (lch) {
+    const [, l, c, h, alpha] = lch;
+    return {
+      l,
+      c,
+      h,
+      alpha: alpha ?? 1,
+      format: "lch",
+      ok: true,
+    };
+  }
+
+  const oklab = matchers.oklab.exec(color);
+  if (oklab) {
+    const [, l, a, b, alpha] = oklab;
+    return {
+      l,
+      a,
+      b,
+      alpha: alpha ?? 1,
+      format: "oklab",
+      ok: true,
+    };
+  }
+
+  const oklch = matchers.oklch.exec(color);
+  if (oklch) {
+    const [, l, c, h, alpha] = oklch;
+    return {
+      l,
+      c,
+      h,
+      alpha: alpha ?? 1,
+      format: "oklch",
       ok: true,
     };
   }

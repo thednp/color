@@ -1,5 +1,10 @@
 /**
- * Returns a normalized RGB component value.
+ * Returns a normalized RGB component value for an HSL hue segment.
+ *
+ * @param p - First intermediate HSL value.
+ * @param q - Second intermediate HSL value.
+ * @param t - Hue offset in `[0, 1]`.
+ * @returns Normalized RGB channel value in `[0, 1]`.
  */
 const hueToRgb = (p: number, q: number, t: number): number => {
   let T = t;

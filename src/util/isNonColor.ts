@@ -1,7 +1,10 @@
 import nonColors from "./nonColors.ts";
 
 /**
- * Check if a text is a valid CSS non-color value.
+ * Checks whether text is a supported CSS non-color keyword.
+ *
+ * @param str - Input string.
+ * @returns Whether the string is a supported non-color keyword.
  */
 const isNonColor = <T extends string>(str: T): boolean => {
   return (nonColors as T[]).includes(str);

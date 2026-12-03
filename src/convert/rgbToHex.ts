@@ -2,17 +2,15 @@ import pad2 from "../util/pad2.ts";
 import roundPart from "../util/roundPart.ts";
 
 /**
- * Converts an RGB colour to hex
+ * Converts an RGB colour to hexadecimal.
  *
- * Assumes r, g, and b are contained in the set [0, 255]
- * Returns a 3 or 6 character hex
+ * @param r - Red channel in `[0, 255]`.
+ * @param g - Green channel in `[0, 255]`.
+ * @param b - Blue channel in `[0, 255]`.
+ * @param allow3Char - Allow 3-digit shorthand when digit pairs repeat.
+ * @returns 3 or 6 hexadecimal digits without a leading `#`.
  */
-const rgbToHex = (
-  r: number,
-  g: number,
-  b: number,
-  allow3Char?: boolean,
-): string => {
+const rgbToHex = (r: number, g: number, b: number, allow3Char?: boolean): string => {
   const hex = [
     pad2(roundPart(r).toString(16)),
     pad2(roundPart(g).toString(16)),

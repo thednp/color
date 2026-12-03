@@ -1,0 +1,73 @@
+# @thednp/color
+
+> A strict TypeScript library for parsing, converting, formatting, and
+> manipulating RGB(a), HSL(a), HSV(a), HWB(a), CIE Lab/LCH, OKLab/OKLCH,
+> hexadecimal, and named web colors. The package is a fork of TinyColor
+> optimized for ColorPicker.
+
+The default export is the mutable, chainable `Color` class. Use `clone()` to
+copy an instance before manipulation when the original must be preserved.
+`toString()` emits modern CSS Color 4 output for RGB, HSL, and HWB; deprecated
+CSS3 helpers remain available for compatibility. CIE Lab/LCH and OKLab/OKLCH
+use CSS Color 4 syntax and convert to canonical sRGB; out-of-gamut values are
+clamped. Object literals with `{ l, a, b }` default to OKLab and `{ l, c, h }`
+default to OKLCH; include `format: "lab"` or `format: "lch"` for CIE objects.
+Public TypeScript types are exported from the package entry point.
+
+## Documentation
+
+- [README](README.md): Installation summary, documentation links, benchmarks, and project background.
+- [Wiki overview](wiki/README.md): Supported formats, behavior notes, and documentation map.
+- [Quick start](wiki/QUICKSTART.md): Installation and common usage patterns.
+- [Usage and API](wiki/USAGE.md): Constructor, getters, conversions, and manipulation methods.
+- [Agent guide](AGENTS.md): Architecture, commands, conventions, testing, and contribution boundaries.
+- [Changelog](CHANGELOG.md): Release history using Keep a Changelog structure.
+- [License](LICENSE): MIT license.
+- [Package manifest](package.json): Package exports, scripts, and development dependencies.
+- [Vite+ guide](https://viteplus.dev/guide/): Official documentation for the development toolchain.
+
+## Source Map
+
+- [Public API](src/index.ts): `Color` class, static helpers, methods, and type exports.
+- [Conversions](src/convert/): Color-space, CIE Lab/LCH, OKLab/OKLCH, and hexadecimal conversion functions.
+- [Interfaces](src/interface/): RGB, HSL, HSV, HWB, CIE Lab/LCH, OKLab/OKLCH, alpha, and compatible input types.
+- [Utilities](src/util/): Parsing, normalization, validation, matchers, and named colors.
+- [Tests](test/index.test.ts): Parsing, conversion, formatting, and manipulation behavior.
+- [Behavior guardrails](test/color-behavior.test.ts): Compatibility expectations for optimized paths.
+- [Benchmarks](bench/color.bench.ts): Performance comparisons against the vendored baseline.
+- [Benchmark baseline](bench/fixtures/index.mjs): ESM bundle built from `@thednp/color@1.0.14`.
+- [Benchmark baseline source map](bench/fixtures/index.mjs.map): Source map for the baseline bundle.
+- [Benchmark updater](scripts/update-bench.mjs): Updates the README benchmark section.
+- [Color fixtures](test/fixtures/sampleWebcolors.ts): Named web-color reference expectations.
+
+## Development
+
+- [Vite+ configuration](vite.config.ts): Library build, formatting, linting, testing, and staged checks.
+- [TypeScript configuration](tsconfig.json): Strict compiler settings and the `~` source alias.
+- [CI workflow](.github/workflows/ci.yml): Automated validation and coverage reporting.
+
+Use Vite+ from the repository root:
+
+```sh
+vp install
+vp check
+vp test
+vp pack
+vpr bench
+```
+
+`vpr bench` builds the library, writes `bench/results.json`, and updates the
+README benchmark section from that report.
+
+Run `vp check` and `vp test` after source or test changes. Run `vp pack` for
+changes affecting package entry points, declarations, exports, or the build.
+Tests use `vite-plus/test`; Vitest is provided by Vite+, not installed as a
+direct dependency. Do not edit generated files in `dist/`, `coverage/`, or
+`node_modules/`.
+
+## Optional
+
+- [GitHub repository](https://github.com/thednp/color): Issues, releases, and project history.
+- [npm package](https://www.npmjs.com/package/@thednp/color): Published package and installation details.
+- [ColorPicker](https://github.com/thednp/color-picker): Primary consumer and related project.
+- [TinyColor](https://github.com/bgrins/TinyColor): Original upstream inspiration.

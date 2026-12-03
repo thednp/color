@@ -3,6 +3,11 @@ import { HWB } from "../interface/hwb.ts";
 /**
  * Returns an HWB colour object from an RGB colour object.
  *
+ * @param r - Red channel in `[0, 1]`.
+ * @param g - Green channel in `[0, 1]`.
+ * @param b - Blue channel in `[0, 1]`.
+ * @returns HWB values in `[0, 1]`.
+ *
  * @link https://www.w3.org/TR/css-color-4/#hwb-to-rgb
  * @link http://alvyray.com/Papers/CG/hwb2rgb.htm
  */

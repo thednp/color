@@ -2,6 +2,11 @@ import type { HSV } from "../interface/hsv.ts";
 
 /**
  * Converts an RGB colour value to HSV.
+ *
+ * @param r - Red channel in `[0, 1]`.
+ * @param g - Green channel in `[0, 1]`.
+ * @param b - Blue channel in `[0, 1]`.
+ * @returns HSV values in `[0, 1]`.
  */
 const rgbToHsv = (r: number, g: number, b: number): HSV => {
   const max = Math.max(r, g, b);

@@ -1,10 +1,12 @@
 import matchers from "./matchers.ts";
 
 /**
- * Check to see if it looks like a CSS unit
- * (see `matchers` above for definition).
+ * Checks whether a value looks like a supported CSS unit.
+ *
+ * @param comp - Numeric or string value.
+ * @returns Whether the value matches a CSS unit pattern.
  */
-const isValidCSSUnit = (comp: string | number): comp is number => {
+const isValidCSSUnit = (comp?: string | number): comp is number => {
   return Boolean(matchers.CSS_UNIT.exec(`${comp}`));
 };
 

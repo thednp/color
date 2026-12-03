@@ -1,14 +1,27 @@
 import isOnePointZero from "./isOnePointZero.ts";
 import isPercentage from "./isPercentage.ts";
 
+/** Tolerance used to snap floating-point values to normalized bounds. */
 const EPSILON = 0.000001;
+
+/**
+ * Snaps values within epsilon of `0` or `1` to those bounds.
+ *
+ * @param n - Normalized value.
+ * @param max - Reference maximum used by the original unit.
+ * @returns Normalized value with boundary noise removed.
+ */
 const roundAroundEpsilon = (n: number, max: number) =>
   Math.abs(n * max - max) < EPSILON ? 1 : n < EPSILON ? 0 : n;
 
 /**
- * Take input from [0, 100|255|360] and return it as [0, 1]
- * Values in [0, 1] range are no longer returned.
- * The reason is https://github.com/thednp/solid-color-picker/issues/2
+ * Takes input from `[0, 100|255|360]` and returns it as `[0, 1]`.
+ *
+ * @param input - Numeric or CSS unit value.
+ * @param max - Reference maximum, usually `100`, `255`, or `360`.
+ * @returns Normalized value in `[0, 1]`.
+ *
+ * @see https://github.com/thednp/solid-color-picker/issues/2
  */
 const bound01 = (input: string | number, max: number): number => {
   // Numbers within [0, 1] range are no longer returned

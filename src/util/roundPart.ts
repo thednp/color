@@ -1,5 +1,8 @@
 /**
- * Round colour components, for all formats except HEX.
+ * Rounds a color component to an integer.
+ *
+ * @param v - Numeric value.
+ * @returns Nearest integer, with `.5` rounded up.
  */
 const roundPart = (v: number): number => {
   const floor = Math.floor(v);

@@ -2,6 +2,11 @@ import { RGB } from "../interface/rgb.ts";
 
 /**
  * Converts an HSV colour value to RGB.
+ *
+ * @param H - Hue in `[0, 1]`.
+ * @param S - Saturation in `[0, 1]`.
+ * @param V - Value, or brightness, in `[0, 1]`.
+ * @returns Normalized RGB channels.
  */
 const hsvToRgb = (H: number, S: number, V: number): RGB => {
   const h = H * 6;
@@ -13,9 +18,42 @@ const hsvToRgb = (H: number, S: number, V: number): RGB => {
   const q = v * (1 - f * s);
   const t = v * (1 - (1 - f) * s);
   const mod = i % 6;
-  const r = [v, q, p, p, t, v][mod];
-  const g = [t, v, v, q, p, p][mod];
-  const b = [p, p, t, v, v, q][mod];
+  let r: number;
+  let g: number;
+  let b: number;
+
+  switch (mod) {
+    case 0:
+      r = v;
+      g = t;
+      b = p;
+      break;
+    case 1:
+      r = q;
+      g = v;
+      b = p;
+      break;
+    case 2:
+      r = p;
+      g = v;
+      b = t;
+      break;
+    case 3:
+      r = p;
+      g = q;
+      b = v;
+      break;
+    case 4:
+      r = t;
+      g = p;
+      b = v;
+      break;
+    default:
+      r = v;
+      g = p;
+      b = q;
+  }
+
   return { r, g, b };
 };
 

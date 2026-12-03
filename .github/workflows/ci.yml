@@ -1,21 +1,33 @@
 name: ci
+
 on:
   push:
     branches:
       - main
     paths:
-      - src
-      - test
+      - src/**
+      - test/**
       - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.json
+      - vite.config.ts
+      - vitest.config.ts
       - .github/workflows/ci.yml
   pull_request:
     branches:
       - main
     paths:
-      - src
-      - test
+      - src/**
+      - test/**
       - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.json
+      - vite.config.ts
+      - vitest.config.ts
       - .github/workflows/ci.yml
+
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -24,25 +36,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v3
-
-      - name: Deno Setup
-        uses: denoland/setup-deno@v2
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.21.2
         with:
-          deno-version: v2.x
+          node-version: "24"
+          cache: true
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --no-frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm build
-      - run: pnpm test
+      - name: Check formatting, lint, and types
+        run: vp check
 
-      - name: Upload coverage report on to coveralls.io...
+      - name: Run tests with coverage
+        run: vp test
+
+      - name: Build package
+        run: vp pack
+
+      - name: Upload coverage report to Coveralls
         uses: coverallsapp/github-action@master
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}

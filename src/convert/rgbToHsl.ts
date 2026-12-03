@@ -2,8 +2,11 @@ import type { HSL } from "../interface/hsl.ts";
 
 /**
  * Converts an RGB colour value to HSL.
- * Input RGB in [0-1] range
- * Output HSL in [0-1] range
+ *
+ * @param r - Red channel in `[0, 1]`.
+ * @param g - Green channel in `[0, 1]`.
+ * @param b - Blue channel in `[0, 1]`.
+ * @returns HSL values in `[0, 1]`.
  */
 const rgbToHsl = (r: number, g: number, b: number): HSL => {
   const max = Math.max(r, g, b);

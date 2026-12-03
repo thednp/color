@@ -3,6 +3,11 @@ import type { RGB } from "../interface/rgb.ts";
 
 /**
  * Converts an HSL colour value to RGB.
+ *
+ * @param h - Hue in `[0, 1]`.
+ * @param s - Saturation in `[0, 1]`.
+ * @param l - Lightness in `[0, 1]`.
+ * @returns Normalized RGB channels.
  */
 const hslToRgb = (h: number, s: number, l: number): RGB => {
   let r = 0;

@@ -1,5 +1,6 @@
+/** Supported output-format identifiers accepted by the `Color` constructor. */
 type ColorFormats =
-  | string
+  // | string
   | "rgb"
   | "hex"
   | "hex3"
@@ -8,6 +9,10 @@ type ColorFormats =
   | "hex8"
   | "hsl"
   | "hsv"
-  | "hwb";
+  | "hwb"
+  | "lab"
+  | "lch"
+  | "oklab"
+  | "oklch";
 
 export default ColorFormats;

@@ -4,3 +4,5 @@ node_modules
 experiments
 coverage
 test/__screenshots__
+bench/results.json
+.vitest/

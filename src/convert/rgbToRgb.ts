@@ -2,9 +2,12 @@ import bound01 from "../util/bound01.ts";
 import type { RGB } from "../interface/rgb.ts";
 
 /**
- * Converts an RGB colour value to RGB.
- * Input RGB in [0-255] range
- * Output RGB in [0-1] range
+ * Normalizes and bounds RGB input values.
+ *
+ * @param r - Red value in `[0, 255]` or percentage syntax.
+ * @param g - Green value in `[0, 255]` or percentage syntax.
+ * @param b - Blue value in `[0, 255]` or percentage syntax.
+ * @returns RGB channels in `[0, 1]`.
  */
 const rgbToRgb = (r: number, g: number, b: number): RGB => {
   return {

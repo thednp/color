@@ -1,5 +1,8 @@
 /**
- * Return a valid alpha value [0,1] with all invalid values being set to 1.
+ * Returns a valid alpha value in `[0, 1]`; invalid values become `1`.
+ *
+ * @param a - Numeric or CSS alpha value.
+ * @returns Alpha in `[0, 1]`.
  */
 const boundAlpha = (a: string | number): number => {
   let na = parseFloat(a as string);

@@ -1,55 +1,62 @@
 {
   "name": "@thednp/color",
-  "author": "thednp",
-  "version": "1.0.15",
-  "description": "🎨 Fast color conversion tool made in TypeScript",
+  "version": "2.0.0",
+  "description": "🎨 Fast color conversion tool",
   "keywords": [
     "color",
+    "convert",
+    "hex",
+    "hsl",
+    "hsv",
+    "hwb",
+    "lab",
+    "lch",
     "manipulate",
+    "rgb",
     "typescript"
   ],
   "homepage": "http://github.com/thednp/color",
+  "license": "MIT",
+  "author": "thednp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thednp/color.git"
+  },
   "source": "./src/index.ts",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./dist/index.d.mts",
       "require": "./dist/index.cjs",
       "import": "./dist/index.mjs"
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/thednp/color.git"
   },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "license": "MIT",
   "scripts": {
-    "pre-test": "pnpm clean-coverage",
-    "test": "pnpm pre-test && vitest",
-    "test-ui": "pnpm pre-test && vitest --ui",
-    "dev": "pnpx vite serve experiments --port 3000",
-    "prepublishOnly": "pnpm up --latest && pnpm format && pnpm lint && pnpm build",
+    "pre-test": "vpr clean-coverage",
+    "test": "vpr pre-test && vp test",
+    "test:watch": "vpr pre-test && vp test watch",
+    "bench": "vpr build && vp test bench --run --reporter=json --outputFile=bench/results.json && vpx scripts/update-bench.mjs",
+    "dev": "vpx vite serve experiments --port 3000",
+    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build",
     "clean-coverage": "rm -rf coverage .nyc_output",
-    "format": "deno fmt src",
-    "lint": "pnpm lint:types && pnpm lint:ts",
-    "lint:ts": "deno lint src",
+    "format": "vp fmt src",
+    "lint": "vpr lint:types && vpr lint:ts",
+    "lint:ts": "vp lint src",
     "lint:types": "tsc --noEmit",
-    "fix:ts": "deno lint src --fix",
-    "build": "pnpm vite build"
+    "fix:ts": "vp lint src --fix",
+    "build": "vp pack",
+    "prepare": "vp config"
   },
   "devDependencies": {
-    "@types/node": "^25.6.0",
-    "@vitest/coverage-istanbul": "^4.1.4",
-    "@vitest/ui": "^4.1.4",
-    "typescript": "^6.0.2",
-    "vite": "^8.0.8",
-    "vite-plugin-dts": "^4.5.4",
-    "vitest": "^4.1.4"
-  },
-  "packageManager": "pnpm@10.33.0"
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-istanbul": "catalog:",
+    "typescript": "^7.0.2",
+    "vite-plus": "catalog:"
+  }
 }
