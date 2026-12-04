@@ -1,6 +1,6 @@
 {
   "name": "@thednp/color",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "🎨 Fast color conversion tool",
   "keywords": [
     "color",
@@ -23,6 +23,14 @@
     "url": "git+https://github.com/thednp/color.git"
   },
   "source": "./src/index.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "llms.txt",
+    "package.json"
+  ],
   "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
