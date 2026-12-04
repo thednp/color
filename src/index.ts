@@ -18,12 +18,12 @@ import getRGBFromName from "./util/getRGBFromName.ts";
 import convertHexToDecimal from "./convert/convertHexToDecimal.ts";
 import convertDecimalToHex from "./convert/convertDecimalToHex.ts";
 import parseIntFromHex from "./convert/parseIntFromHex.ts";
-import rgbToHsl from "./convert/rgbToHsl.ts";
+import rgbToHsl, { rgbToHsla } from "./convert/rgbToHsl.ts";
 import hueToRgb from "./convert/hueToRgb.ts";
 import hslToRgb from "./convert/hslToRgb.ts";
-import rgbToHwb from "./convert/rgbToHwb.ts";
+import rgbToHwb, { rgbToHwba } from "./convert/rgbToHwb.ts";
 import hwbToRgb from "./convert/hwbToRgb.ts";
-import rgbToHsv from "./convert/rgbToHsv.ts";
+import rgbToHsv, { rgbToHsva } from "./convert/rgbToHsv.ts";
 import hsvToRgb from "./convert/hsvToRgb.ts";
 import rgbToHex from "./convert/rgbToHex.ts";
 import rgbaToHex from "./convert/rgbaToHex.ts";
@@ -367,14 +367,8 @@ export default class Color {
    */
   toHsv(): HSVA {
     const { r, g, b, a } = this;
-    const { h, s, v } = rgbToHsv(r, g, b);
 
-    return {
-      h,
-      s,
-      v,
-      a,
-    };
+    return rgbToHsva(r, g, b, a);
   }
 
   /**
@@ -384,14 +378,8 @@ export default class Color {
    */
   toHsl(): HSLA {
     const { r, g, b, a } = this;
-    const { h, s, l } = rgbToHsl(r, g, b);
 
-    return {
-      h,
-      s,
-      l,
-      a,
-    };
+    return rgbToHsla(r, g, b, a);
   }
 
   /**
@@ -439,13 +427,8 @@ export default class Color {
    */
   toHwb(): HWBA {
     const { r, g, b, a } = this;
-    const { h, w, b: bl } = rgbToHwb(r, g, b);
-    return {
-      h,
-      w,
-      b: bl,
-      a,
-    };
+
+    return rgbToHwba(r, g, b, a);
   }
 
   /**

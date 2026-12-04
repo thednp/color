@@ -36,9 +36,10 @@ color.toOklchString(); // => "oklch(0.62796 0.25768 29.23389deg)"
 
 ### Benchmark
 
-Latest benchmark: 2026-12-03 with Node v26.14.0.
-Values are operations per second; higher is better. The baseline is the vendored
-ESM bundle in `bench/fixtures/index.mjs`, built from `@thednp/color@1.0.14`.
+Latest benchmark: 2026-12-04 with Node v26.14.0.
+Values are operations per second; higher is better. The baseline is the
+vendored ESM bundle in `bench/fixtures/index.mjs`, built from
+`@thednp/color@1.0.14`.
 
 ```sh
 vpr bench
@@ -46,24 +47,24 @@ vpr bench
 
 | Operation          |    Current | 1.0.14 baseline |  Change |
 | ------------------ | ---------: | --------------: | ------: |
-| named color        |    839,163 |         294,983 | +184.5% |
-| CSS4 RGB           |    784,813 |         803,386 |   -2.3% |
-| hex                |    737,300 |         755,357 |   -2.4% |
-| HSL                |    631,594 |         662,685 |   -4.7% |
-| HWB                |    567,581 |         588,934 |   -3.6% |
-| RGB object         |  1,985,347 |       1,682,057 |  +18.0% |
-| HSV object         |  1,829,261 |       1,503,478 |  +21.7% |
-| HSL object         |  1,674,841 |       1,556,926 |   +7.6% |
-| HWB object         |  1,395,231 |       1,292,093 |   +8.0% |
-| toRgb              | 20,417,593 |      17,440,246 |  +17.1% |
-| toHsl              | 19,831,900 |      17,253,240 |  +14.9% |
-| toHwb              | 18,827,332 |      18,705,259 |   +0.7% |
-| toHsv              | 18,225,399 |      18,113,569 |   +0.6% |
-| toRgbString        |  9,398,285 |       7,286,958 |  +29.0% |
-| toHslString        |  8,039,895 |       8,249,364 |   -2.5% |
-| toString           |  7,596,013 |       7,075,256 |   +7.4% |
-| toHex8String       |  3,501,255 |       2,517,528 |  +39.1% |
-| manipulation chain |    525,941 |         491,903 |   +6.9% |
+| named color        |    925,616 |         311,071 | +197.6% |
+| CSS4 RGB           |    910,619 |         816,350 |  +11.5% |
+| hex                |    852,404 |         745,218 |  +14.4% |
+| HSL                |    698,714 |         666,821 |   +4.8% |
+| HWB                |    635,227 |         591,222 |   +7.4% |
+| RGB object         |  1,890,820 |       1,576,557 |  +19.9% |
+| HSV object         |  1,843,772 |       1,623,136 |  +13.6% |
+| HSL object         |  1,602,020 |       1,612,049 |   -0.6% |
+| HWB object         |  1,645,745 |       1,426,698 |  +15.4% |
+| toHwb              | 20,481,555 |      19,128,281 |   +7.1% |
+| toHsl              | 20,223,288 |      17,726,768 |  +14.1% |
+| toRgb              | 18,957,395 |      13,147,140 |  +44.2% |
+| toHsv              | 18,868,964 |      16,982,377 |  +11.1% |
+| toRgbString        |  9,267,891 |       7,666,686 |  +20.9% |
+| toHslString        |  8,012,706 |       8,509,719 |   -5.8% |
+| toString           |  7,639,976 |       7,248,745 |   +5.4% |
+| toHex8String       |  3,395,057 |       2,408,962 |  +40.9% |
+| manipulation chain |    577,222 |         496,450 |  +16.3% |
 
 <!-- BENCHMARK:END -->
 

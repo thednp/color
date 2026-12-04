@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-04
+
+### Changed
+
+- Moved CSS Color 4 parser matchers after common RGB, HSL, HSV, HWB, and HEX
+  matchers to avoid extra work for common color formats.
+- Added alpha-aware HSL, HSV, and HWB conversion helpers so public conversions
+  return their final objects without intermediate allocations.
+- Updated TypeScript to `7.1.0-beta` to use the supported declaration
+  generator.
+- Enabled declaration source maps for generated type artifacts.
+- Increased benchmark sampling time for more stable results.
+- Excluded generated `dist/` output from formatting and lint checks.
+- Converted Chai property assertions in tests to explicit equality assertions.
+
+### Fixed
+
+- Resolved parser performance regressions for CSS4 RGB, HEX, HSL, and HWB.
+
 ## [2.0.0] - 2026-12-04
 
 ### Added

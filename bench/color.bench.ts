@@ -47,7 +47,7 @@ test("compare parsing performance", { retry: 3 }, async ({ bench }) => {
     bench("baseline: HWB", () => {
       consumed = new BaselineColor("hwb(120deg 0% 50% / 40%)");
     }),
-    { iterations: 500, time: 100 },
+    { iterations: 1000, time: 250 },
   );
 
   expect(consumed).toBeDefined();
@@ -82,7 +82,7 @@ test("compare object initialization performance", { retry: 3 }, async ({ bench }
     bench("baseline: HWB object", () => {
       consumed = new BaselineColor({ h: 120, w: 0, b: 50 });
     }),
-    { iterations: 500, time: 100 },
+    { iterations: 1000, time: 250 },
   );
 
   expect(consumed).toBeDefined();
@@ -119,7 +119,7 @@ test("compare conversion performance", { retry: 3 }, async ({ bench }) => {
     bench("baseline: toHwb", () => {
       consumed = baseline.toHwb();
     }),
-    { iterations: 500, time: 100 },
+    { iterations: 1000, time: 250 },
   );
 
   expect(consumed).toBeDefined();
@@ -156,7 +156,7 @@ test("compare formatting performance", { retry: 3 }, async ({ bench }) => {
     bench("baseline: toHex8String", () => {
       consumed = baseline.toHex8String();
     }),
-    { iterations: 500, time: 100 },
+    { iterations: 1000, time: 250 },
   );
 
   expect(consumed).toBeDefined();
@@ -183,7 +183,7 @@ test("compare manipulation performance", { retry: 3 }, async ({ bench }) => {
         .saturate(10)
         .setAlpha(0.8);
     }),
-    { iterations: 500, time: 100 },
+    { iterations: 1000, time: 250 },
   );
 
   expect(consumed).toBeDefined();

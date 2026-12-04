@@ -1,5 +1,5 @@
 /*!
-* Color CJS v2.0.0 (http://github.com/thednp/color)
+* Color CJS v2.0.1 (http://github.com/thednp/color)
 * Copyright 2022-2026 © thednp
 * Licensed under MIT (https://github.com/thednp/color/blob/main/LICENSE)
 */
@@ -137,6 +137,11 @@ interface HSL {
   /** Lightness in `[0, 1]`. */
   l: number;
 }
+/** An HSL colour with alpha, with all values normalized to `[0, 1]`. */
+interface HSLA extends HSL {
+  /** Alpha in `[0, 1]`. */
+  a: number;
+}
 /**
  * Converts an RGB colour value to HSL.
  *
@@ -163,6 +168,11 @@ interface HWB {
   w: number;
   /** Blackness in `[0, 1]`. */
   b: number;
+}
+/** An HWB colour with alpha, with all values normalized to `[0, 1]`. */
+interface HWBA extends HWB {
+  /** Alpha in `[0, 1]`. */
+  a: number;
 }
 /**
  * Returns an HWB colour object from an RGB colour object.
@@ -196,6 +206,11 @@ interface HSV {
   s: number;
   /** Value, or brightness, in `[0, 1]`. */
   v: number;
+}
+/** An HSV colour with alpha, with all values normalized to `[0, 1]`. */
+interface HSVA extends HSV {
+  /** Alpha in `[0, 1]`. */
+  a: number;
 }
 /**
  * Converts an RGB colour value to HSV.
@@ -362,21 +377,6 @@ interface RGBAObject extends RGBA {
 declare const inputToRGB: (input?: ColorInputTypes) => RGBAObject;
 /** Supported output-format identifiers accepted by the `Color` constructor. */
 type ColorFormats = "rgb" | "hex" | "hex3" | "hex4" | "hex6" | "hex8" | "hsl" | "hsv" | "hwb" | "lab" | "lch" | "oklab" | "oklch";
-/** An HSL colour with alpha, with all values normalized to `[0, 1]`. */
-interface HSLA extends HSL {
-  /** Alpha in `[0, 1]`. */
-  a: number;
-}
-/** An HSV colour with alpha, with all values normalized to `[0, 1]`. */
-interface HSVA extends HSV {
-  /** Alpha in `[0, 1]`. */
-  a: number;
-}
-/** An HWB colour with alpha, with all values normalized to `[0, 1]`. */
-interface HWBA extends HWB {
-  /** Alpha in `[0, 1]`. */
-  a: number;
-}
 /** An OKLab colour, with all values normalized to CSS Color 4 units. */
 interface OKLab {
   /** Perceived lightness in `[0, 1]`. */

@@ -11,6 +11,8 @@
     "useDefineForClassFields": true,
     "strict": true,
     "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "isolatedModules": true,

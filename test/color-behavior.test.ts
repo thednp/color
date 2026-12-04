@@ -1,6 +1,9 @@
 import { expect, test } from "vite-plus/test";
 import Color from "~/index";
 import getRGBFromName from "~/util/getRGBFromName";
+import rgbToHsl, { rgbToHsla } from "~/convert/rgbToHsl";
+import rgbToHsv, { rgbToHsva } from "~/convert/rgbToHsv";
+import rgbToHwb, { rgbToHwba } from "~/convert/rgbToHwb";
 
 test("Behavior - benchmarked string parsing remains unchanged", () => {
   const named = new Color("rebeccapurple");
@@ -110,6 +113,78 @@ test("Behavior - web color lookup remains unchanged", () => {
   expect(new Color("rgb(39, 82, 201)").name).toBe("darkslategray");
   expect(new Color("rgb(99, 39, 201)").name).toBe("rebeccapurple");
   expect(getRGBFromName("rebeccapurple")).toEqual(getRGBFromName("REBECCAPURPLE"));
+});
+
+test("Behavior - RGB conversion helpers preserve optional alpha shapes", () => {
+  const callHsl = (rgb: readonly number[], alpha?: number) =>
+    alpha === undefined
+      ? rgbToHsl(rgb[0], rgb[1], rgb[2])
+      : rgbToHsla(rgb[0], rgb[1], rgb[2], alpha);
+  const callHsv = (rgb: readonly number[], alpha?: number) =>
+    alpha === undefined
+      ? rgbToHsv(rgb[0], rgb[1], rgb[2])
+      : rgbToHsva(rgb[0], rgb[1], rgb[2], alpha);
+  const callHwb = (rgb: readonly number[], alpha?: number) =>
+    alpha === undefined
+      ? rgbToHwb(rgb[0], rgb[1], rgb[2])
+      : rgbToHwba(rgb[0], rgb[1], rgb[2], alpha);
+
+  for (const alpha of [undefined, 1] as const) {
+    expect(callHsl([0, 0, 0], alpha)).toEqual(
+      alpha === undefined ? { h: 0, s: 0, l: 0 } : { h: 0, s: 0, l: 0, a: alpha },
+    );
+    expect(callHsl([1, 0, 0], alpha)).toEqual(
+      alpha === undefined ? { h: 0, s: 1, l: 0.5 } : { h: 0, s: 1, l: 0.5, a: alpha },
+    );
+    expect(callHsl([0, 1, 0], alpha)).toEqual(
+      alpha === undefined ? { h: 1 / 3, s: 1, l: 0.5 } : { h: 1 / 3, s: 1, l: 0.5, a: alpha },
+    );
+    expect(callHsl([0, 0, 1], alpha)).toEqual(
+      alpha === undefined ? { h: 2 / 3, s: 1, l: 0.5 } : { h: 2 / 3, s: 1, l: 0.5, a: alpha },
+    );
+
+    expect(callHsv([0, 0, 0], alpha)).toEqual(
+      alpha === undefined ? { h: 0, s: 0, v: 0 } : { h: 0, s: 0, v: 0, a: alpha },
+    );
+    expect(callHsv([1, 0, 0], alpha)).toEqual(
+      alpha === undefined ? { h: 0, s: 1, v: 1 } : { h: 0, s: 1, v: 1, a: alpha },
+    );
+    expect(callHsv([0, 1, 0], alpha)).toEqual(
+      alpha === undefined ? { h: 1 / 3, s: 1, v: 1 } : { h: 1 / 3, s: 1, v: 1, a: alpha },
+    );
+    expect(callHsv([0, 0, 1], alpha)).toEqual(
+      alpha === undefined ? { h: 2 / 3, s: 1, v: 1 } : { h: 2 / 3, s: 1, v: 1, a: alpha },
+    );
+
+    expect(callHwb([0, 0, 0], alpha)).toEqual(
+      alpha === undefined ? { h: 0, w: 0, b: 1 } : { h: 0, w: 0, b: 1, a: alpha },
+    );
+    expect(callHwb([1, 1, 1], alpha)).toEqual(
+      alpha === undefined ? { h: 0, w: 1, b: 0 } : { h: 0, w: 1, b: 0, a: alpha },
+    );
+    expect(callHwb([1, 0, 0], alpha)).toEqual(
+      alpha === undefined ? { h: 0, w: 0, b: 0 } : { h: 0, w: 0, b: 0, a: alpha },
+    );
+    expect(callHwb([0, 1, 0], alpha)).toEqual(
+      alpha === undefined ? { h: 1 / 3, w: 0, b: 0 } : { h: 1 / 3, w: 0, b: 0, a: alpha },
+    );
+    expect(callHwb([0, 0, 1], alpha)).toEqual(
+      alpha === undefined ? { h: 2 / 3, w: 0, b: 0 } : { h: 2 / 3, w: 0, b: 0, a: alpha },
+    );
+  }
+
+  expect(rgbToHsl(1, 0.2, 0)).toEqual({ h: 1 / 30, s: 1, l: 0.5 });
+  expect(rgbToHsla(1, 0.2, 0, 0.5)).toEqual({ h: 1 / 30, s: 1, l: 0.5, a: 0.5 });
+  expect(rgbToHsl(1, 0, 1)).toEqual({ h: 5 / 6, s: 1, l: 0.5 });
+  expect(rgbToHsla(1, 0, 1, 0.5)).toEqual({ h: 5 / 6, s: 1, l: 0.5, a: 0.5 });
+  expect(rgbToHsl(1, 0.2, 0.4)).toEqual({ h: 23 / 24, s: 1, l: 0.6 });
+  expect(rgbToHsla(1, 0.2, 0.4, 0.5)).toEqual({ h: 23 / 24, s: 1, l: 0.6, a: 0.5 });
+
+  expect(rgbToHsv(1, 0, 1)).toEqual({ h: 5 / 6, s: 1, v: 1 });
+  expect(rgbToHsva(1, 0, 1, 0.5)).toEqual({ h: 5 / 6, s: 1, v: 1, a: 0.5 });
+
+  expect(rgbToHwb(1, 1, 0)).toEqual({ h: 1 / 6, w: 0, b: 0 });
+  expect(rgbToHwba(1, 1, 0, 0.5)).toEqual({ h: 1 / 6, w: 0, b: 0, a: 0.5 });
 });
 
 test("Behavior - web color lookup does not mutate shared data", () => {

@@ -44,58 +44,6 @@ const stringInputToObject = (
     };
   }
 
-  const lab = matchers.lab.exec(color);
-  if (lab) {
-    const [, l, a, b, alpha] = lab;
-    return {
-      l,
-      a,
-      b,
-      alpha: alpha ?? 1,
-      format: "lab",
-      ok: true,
-    };
-  }
-
-  const lch = matchers.lch.exec(color);
-  if (lch) {
-    const [, l, c, h, alpha] = lch;
-    return {
-      l,
-      c,
-      h,
-      alpha: alpha ?? 1,
-      format: "lch",
-      ok: true,
-    };
-  }
-
-  const oklab = matchers.oklab.exec(color);
-  if (oklab) {
-    const [, l, a, b, alpha] = oklab;
-    return {
-      l,
-      a,
-      b,
-      alpha: alpha ?? 1,
-      format: "oklab",
-      ok: true,
-    };
-  }
-
-  const oklch = matchers.oklch.exec(color);
-  if (oklch) {
-    const [, l, c, h, alpha] = oklch;
-    return {
-      l,
-      c,
-      h,
-      alpha: alpha ?? 1,
-      format: "oklch",
-      ok: true,
-    };
-  }
-
   // Try to match string input using regular expressions.
   // Keep most of the number bounding out of this function,
   //   don't worry about [0,1] or [0,100] or [0,360]
@@ -193,6 +141,60 @@ const stringInputToObject = (
       b: parseIntFromHex(m3 + m3),
       a: 1,
       format: "hex",
+      ok: true,
+    };
+  }
+
+  // CSS Color 4 functions are less common than RGB, HSL, HSV, HWB, and HEX, so
+  // they are tried after the legacy matchers.
+  const lab = matchers.lab.exec(color);
+  if (lab) {
+    const [, l, a, b, alpha] = lab;
+    return {
+      l,
+      a,
+      b,
+      alpha: alpha ?? 1,
+      format: "lab",
+      ok: true,
+    };
+  }
+
+  const lch = matchers.lch.exec(color);
+  if (lch) {
+    const [, l, c, h, alpha] = lch;
+    return {
+      l,
+      c,
+      h,
+      alpha: alpha ?? 1,
+      format: "lch",
+      ok: true,
+    };
+  }
+
+  const oklab = matchers.oklab.exec(color);
+  if (oklab) {
+    const [, l, a, b, alpha] = oklab;
+    return {
+      l,
+      a,
+      b,
+      alpha: alpha ?? 1,
+      format: "oklab",
+      ok: true,
+    };
+  }
+
+  const oklch = matchers.oklch.exec(color);
+  if (oklch) {
+    const [, l, c, h, alpha] = oklch;
+    return {
+      l,
+      c,
+      h,
+      alpha: alpha ?? 1,
+      format: "oklch",
       ok: true,
     };
   }

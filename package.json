@@ -64,7 +64,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "@vitest/coverage-istanbul": "catalog:",
-    "typescript": "^7.0.2",
+    "typescript": "7.1.0-beta",
     "vite-plus": "catalog:"
   }
 }

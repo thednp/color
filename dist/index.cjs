@@ -1,5 +1,5 @@
 /*!
-* Color CJS v2.0.0 (http://github.com/thednp/color)
+* Color CJS v2.0.1 (http://github.com/thednp/color)
 * Copyright 2022-2026 © thednp
 * Licensed under MIT (https://github.com/thednp/color/blob/main/LICENSE)
 */
@@ -1061,14 +1061,47 @@ const rgbToHsl = (r, g, b) => {
 		const d = max - min;
 		s = l > .5 ? d / (2 - max - min) : d / (max + min);
 		if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
-		if (max === g) h = (b - r) / d + 2;
-		if (max === b) h = (r - g) / d + 4;
+		else if (max === g) h = (b - r) / d + 2;
+		else h = (r - g) / d + 4;
 		h /= 6;
 	}
 	return {
 		h,
 		s,
 		l
+	};
+};
+/**
+* Converts an RGB colour value to HSLA without an intermediate object.
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @param a - Alpha in `[0, 1]`.
+* @returns HSL and alpha values in `[0, 1]`.
+*/
+const rgbToHsla = (r, g, b, a) => {
+	const max = Math.max(r, g, b);
+	const min = Math.min(r, g, b);
+	let h = 0;
+	let s = 0;
+	const l = (max + min) / 2;
+	if (max === min) {
+		s = 0;
+		h = 0;
+	} else {
+		const d = max - min;
+		s = l > .5 ? d / (2 - max - min) : d / (max + min);
+		if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+		else if (max === g) h = (b - r) / d + 2;
+		else h = (r - g) / d + 4;
+		h /= 6;
+	}
+	return {
+		h,
+		s,
+		l,
+		a
 	};
 };
 // src/convert/hueToRgb.ts
@@ -1145,15 +1178,61 @@ const rgbToHwb = (r, g, b) => {
 	if (r === whiteness) {
 		f = g - b;
 		i = 3;
+	} else if (g === whiteness) {
+		f = b - r;
+		i = 5;
 	} else {
-		f = g === whiteness ? b - r : r - g;
-		i = g === whiteness ? 5 : 1;
+		f = r - g;
+		i = 1;
 	}
 	const h = (i - f / (max - whiteness)) / 6;
 	return {
 		h: h === 1 ? 0 : h,
 		w: whiteness,
 		b: black
+	};
+};
+/**
+* Returns an HWBA colour object from an RGB colour object without an
+* intermediate object.
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @param a - Alpha in `[0, 1]`.
+* @returns HWB and alpha values in `[0, 1]`.
+*
+* @link https://www.w3.org/TR/css-color-4/#hwb-to-rgb
+* @link http://alvyray.com/Papers/CG/hwb2rgb.htm
+*/
+const rgbToHwba = (r, g, b, a) => {
+	let f = 0;
+	let i = 0;
+	const whiteness = Math.min(r, g, b);
+	const max = Math.max(r, g, b);
+	const black = 1 - max;
+	if (max === whiteness) return {
+		h: 0,
+		w: whiteness,
+		b: black,
+		a
+	};
+	if (r === whiteness) {
+		f = g - b;
+		i = 3;
+	} else if (g === whiteness) {
+		f = b - r;
+		i = 5;
+	} else {
+		f = r - g;
+		i = 1;
+	}
+	const h = (i - f / (max - whiteness)) / 6;
+	return {
+		h: h === 1 ? 0 : h,
+		w: whiteness,
+		b: black,
+		a
 	};
 };
 // src/convert/hwbToRgb.ts
@@ -1202,16 +1281,54 @@ const rgbToHsv = (r, g, b) => {
 	const d = max - min;
 	const s = max === 0 ? 0 : d / max;
 	if (max === min) h = 0;
-	else {
-		if (r === max) h = (g - b) / d + (g < b ? 6 : 0);
-		if (g === max) h = (b - r) / d + 2;
-		if (b === max) h = (r - g) / d + 4;
+	else if (r === max) {
+		h = (g - b) / d + (g < b ? 6 : 0);
+		h /= 6;
+	} else if (g === max) {
+		h = (b - r) / d + 2;
+		h /= 6;
+	} else {
+		h = (r - g) / d + 4;
 		h /= 6;
 	}
 	return {
 		h,
 		s,
 		v
+	};
+};
+/**
+* Converts an RGB colour value to HSVA without an intermediate object.
+*
+* @param r - Red channel in `[0, 1]`.
+* @param g - Green channel in `[0, 1]`.
+* @param b - Blue channel in `[0, 1]`.
+* @param a - Alpha in `[0, 1]`.
+* @returns HSV and alpha values in `[0, 1]`.
+*/
+const rgbToHsva = (r, g, b, a) => {
+	const max = Math.max(r, g, b);
+	const min = Math.min(r, g, b);
+	let h = 0;
+	const v = max;
+	const d = max - min;
+	const s = max === 0 ? 0 : d / max;
+	if (max === min) h = 0;
+	else if (r === max) {
+		h = (g - b) / d + (g < b ? 6 : 0);
+		h /= 6;
+	} else if (g === max) {
+		h = (b - r) / d + 2;
+		h /= 6;
+	} else {
+		h = (r - g) / d + 4;
+		h /= 6;
+	}
+	return {
+		h,
+		s,
+		v,
+		a
 	};
 };
 // src/convert/hsvToRgb.ts
@@ -1501,54 +1618,6 @@ const stringInputToObject = (input) => {
 		format: "rgb",
 		ok: true
 	};
-	const lab = matchers.lab.exec(color);
-	if (lab) {
-		const [, l, a, b, alpha] = lab;
-		return {
-			l,
-			a,
-			b,
-			alpha: alpha ?? 1,
-			format: "lab",
-			ok: true
-		};
-	}
-	const lch = matchers.lch.exec(color);
-	if (lch) {
-		const [, l, c, h, alpha] = lch;
-		return {
-			l,
-			c,
-			h,
-			alpha: alpha ?? 1,
-			format: "lch",
-			ok: true
-		};
-	}
-	const oklab = matchers.oklab.exec(color);
-	if (oklab) {
-		const [, l, a, b, alpha] = oklab;
-		return {
-			l,
-			a,
-			b,
-			alpha: alpha ?? 1,
-			format: "oklab",
-			ok: true
-		};
-	}
-	const oklch = matchers.oklch.exec(color);
-	if (oklch) {
-		const [, l, c, h, alpha] = oklch;
-		return {
-			l,
-			c,
-			h,
-			alpha: alpha ?? 1,
-			format: "oklch",
-			ok: true
-		};
-	}
 	let [, m1, m2, m3, m4] = matchers.rgb.exec(color) || [];
 	if (m1 && m2 && m3) return {
 		r: m1,
@@ -1621,6 +1690,54 @@ const stringInputToObject = (input) => {
 		format: "hex",
 		ok: true
 	};
+	const lab = matchers.lab.exec(color);
+	if (lab) {
+		const [, l, a, b, alpha] = lab;
+		return {
+			l,
+			a,
+			b,
+			alpha: alpha ?? 1,
+			format: "lab",
+			ok: true
+		};
+	}
+	const lch = matchers.lch.exec(color);
+	if (lch) {
+		const [, l, c, h, alpha] = lch;
+		return {
+			l,
+			c,
+			h,
+			alpha: alpha ?? 1,
+			format: "lch",
+			ok: true
+		};
+	}
+	const oklab = matchers.oklab.exec(color);
+	if (oklab) {
+		const [, l, a, b, alpha] = oklab;
+		return {
+			l,
+			a,
+			b,
+			alpha: alpha ?? 1,
+			format: "oklab",
+			ok: true
+		};
+	}
+	const oklch = matchers.oklch.exec(color);
+	if (oklch) {
+		const [, l, c, h, alpha] = oklch;
+		return {
+			l,
+			c,
+			h,
+			alpha: alpha ?? 1,
+			format: "oklch",
+			ok: true
+		};
+	}
 	return {
 		r: 0,
 		g: 0,
@@ -2012,7 +2129,7 @@ const roundTo = (value, decimals = 5) => {
 	return Math.round((value + Number.EPSILON) * factor) / factor;
 };
 // package.json
-var version = "2.0.0";
+var version = "2.0.1";
 // src/index.ts
 /**
 * A mutable color value with parsing, conversion, formatting, and manipulation
@@ -2245,13 +2362,7 @@ var Color = class Color {
 	*/
 	toHsv() {
 		const { r, g, b, a } = this;
-		const { h, s, v } = rgbToHsv(r, g, b);
-		return {
-			h,
-			s,
-			v,
-			a
-		};
+		return rgbToHsva(r, g, b, a);
 	}
 	/**
 	* Returns the colour as an HSLA object.
@@ -2260,13 +2371,7 @@ var Color = class Color {
 	*/
 	toHsl() {
 		const { r, g, b, a } = this;
-		const { h, s, l } = rgbToHsl(r, g, b);
-		return {
-			h,
-			s,
-			l,
-			a
-		};
+		return rgbToHsla(r, g, b, a);
 	}
 	/**
 	* Returns the HSLA values concatenated into a CSS3 Module format string.
@@ -2309,13 +2414,7 @@ var Color = class Color {
 	*/
 	toHwb() {
 		const { r, g, b, a } = this;
-		const { h, w, b: bl } = rgbToHwb(r, g, b);
-		return {
-			h,
-			w,
-			b: bl,
-			a
-		};
+		return rgbToHwba(r, g, b, a);
 	}
 	/**
 	* Returns the HWBA values concatenated into a string.

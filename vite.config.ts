@@ -1,9 +1,6 @@
 import { resolve } from "node:path";
-import { readFileSync } from "node:fs";
 import { defineConfig } from "vite-plus";
-const pkg = JSON.parse(
-  readFileSync(new URL("./package.json", import.meta.url), "utf8"),
-) as typeof import("./package.json");
+import pkg from "./package.json" with { type: "JSON" };
 
 const NAME = "Color";
 
@@ -58,6 +55,7 @@ export default defineConfig({
       outputOptions: {
         codeSplitting: false,
         entryFileNames: "index.js",
+        comments: false,
         globals: {
           "@thednp/color": NAME,
         },
@@ -83,6 +81,7 @@ export default defineConfig({
       outExtensions: () => ({ js: ".mjs", dts: ".d.mts" }),
       outputOptions: {
         codeSplitting: false,
+        comments: { legal: true, annotation: true, jsdoc: true },
         globals: {
           "@thednp/color": NAME,
         },
@@ -103,6 +102,7 @@ export default defineConfig({
       outExtensions: () => ({ js: ".cjs", dts: ".d.cts" }),
       outputOptions: {
         codeSplitting: false,
+        comments: { legal: true, annotation: true, jsdoc: true },
         globals: {
           "@thednp/color": NAME,
         },
