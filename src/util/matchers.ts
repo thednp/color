@@ -31,23 +31,17 @@ const SEP2 = "(?:[,|\\/\\s]*)?";
 /** Parentheses and commas are optional; whitespace may replace separators. */
 const PERMISSIVE_MATCH = `${START_MATCH}(${CSS_UNIT2})${SEP}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP2}(${CSS_UNIT})?${END_MATCH}`;
 
-/** CSS Color 4 number-or-percentage pattern. */
-const CSS_COLOR_NUMBER = `[-+]?(?:\\d+\\.?\\d*|\\.\\d+)%?`;
+/** Permissive CIE Lab / OKLab arguments; parens, commas, and alpha separator are optional. */
+const LAB_ARGUMENTS = `${START_MATCH}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP2}(${CSS_UNIT})?${END_MATCH}`;
 
-/** CSS Color 4 number-or-angle pattern. */
-const CSS_COLOR_ANGLE = `[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:${ANGLES})?`;
+/** Permissive CIE LCH / OKLCH arguments; the hue accepts an angle unit. */
+const LCH_ARGUMENTS = `${START_MATCH}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP}(${CSS_ANGLE})${SEP2}(${CSS_UNIT})?${END_MATCH}`;
 
-/** Three whitespace-separated components with optional CSS Color 4 alpha. */
-const OKLAB_ARGUMENTS = `\\s*(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})(?:\\s*\\/\\s*(${CSS_COLOR_NUMBER}))?\\s*`;
+/** OKLab arguments share the permissive Lab pattern. */
+const OKLAB_ARGUMENTS = LAB_ARGUMENTS;
 
-/** OKLCH arguments; the hue accepts an angle unit. */
-const OKLCH_ARGUMENTS = `\\s*(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_ANGLE})(?:\\s*\\/\\s*(${CSS_COLOR_NUMBER}))?\\s*`;
-
-/** Three whitespace-separated CIE Lab components with optional alpha. */
-const LAB_ARGUMENTS = OKLAB_ARGUMENTS;
-
-/** CIE LCH arguments; the hue accepts an angle unit. */
-const LCH_ARGUMENTS = OKLCH_ARGUMENTS;
+/** OKLCH arguments share the permissive LCH pattern. */
+const OKLCH_ARGUMENTS = LCH_ARGUMENTS;
 
 /** Named regular expressions used by the public parser and color utilities. */
 const matchers = {
@@ -81,14 +75,14 @@ const matchers = {
   hex4: /^#?([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
   /** Eight-digit hexadecimal matcher. */
   hex8: /^#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/,
-  /** CSS Color 4 CIE Lab matcher. */
-  lab: new RegExp(`^lab\\(${LAB_ARGUMENTS}\\)`),
-  /** CSS Color 4 CIE LCH matcher. */
-  lch: new RegExp(`^lch\\(${LCH_ARGUMENTS}\\)`),
-  /** CSS Color 4 OKLab matcher. */
-  oklab: new RegExp(`oklab\\(${OKLAB_ARGUMENTS}\\)`),
-  /** CSS Color 4 OKLCH matcher. */
-  oklch: new RegExp(`oklch\\(${OKLCH_ARGUMENTS}\\)`),
+  /** Permissive CSS Color 4 CIE Lab matcher. */
+  lab: new RegExp(`^lab${LAB_ARGUMENTS}`),
+  /** Permissive CSS Color 4 CIE LCH matcher. */
+  lch: new RegExp(`^lch${LCH_ARGUMENTS}`),
+  /** Permissive CSS Color 4 OKLab matcher. */
+  oklab: new RegExp(`^oklab${OKLAB_ARGUMENTS}`),
+  /** Permissive CSS Color 4 OKLCH matcher. */
+  oklch: new RegExp(`^oklch${OKLCH_ARGUMENTS}`),
 };
 
 export default matchers;

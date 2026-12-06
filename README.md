@@ -14,6 +14,18 @@ A strict TypeScript library for parsing, converting, formatting, and manipulatin
 npm install @thednp/color
 ```
 
+```sh
+pnpm add @thednp/color
+```
+
+```sh
+bun add @thednp/color
+```
+
+```sh
+vp add @thednp/color
+```
+
 ### Quick Usage
 
 ```js
@@ -36,7 +48,7 @@ color.toOklchString(); // => "oklch(0.62796 0.25768 29.23389deg)"
 
 ### Benchmark
 
-Latest benchmark: 2026-12-04 with Node v26.14.0.
+Latest benchmark: 2026-12-06 with Node v26.14.0.
 Values are operations per second; higher is better. The baseline is the
 vendored ESM bundle in `bench/fixtures/index.mjs`, built from
 `@thednp/color@1.0.14`.
@@ -47,24 +59,24 @@ vpr bench
 
 | Operation          |    Current | 1.0.14 baseline |  Change |
 | ------------------ | ---------: | --------------: | ------: |
-| named color        |    925,616 |         311,071 | +197.6% |
-| CSS4 RGB           |    910,619 |         816,350 |  +11.5% |
-| hex                |    852,404 |         745,218 |  +14.4% |
-| HSL                |    698,714 |         666,821 |   +4.8% |
-| HWB                |    635,227 |         591,222 |   +7.4% |
-| RGB object         |  1,890,820 |       1,576,557 |  +19.9% |
-| HSV object         |  1,843,772 |       1,623,136 |  +13.6% |
-| HSL object         |  1,602,020 |       1,612,049 |   -0.6% |
-| HWB object         |  1,645,745 |       1,426,698 |  +15.4% |
-| toHwb              | 20,481,555 |      19,128,281 |   +7.1% |
-| toHsl              | 20,223,288 |      17,726,768 |  +14.1% |
-| toRgb              | 18,957,395 |      13,147,140 |  +44.2% |
-| toHsv              | 18,868,964 |      16,982,377 |  +11.1% |
-| toRgbString        |  9,267,891 |       7,666,686 |  +20.9% |
-| toHslString        |  8,012,706 |       8,509,719 |   -5.8% |
-| toString           |  7,639,976 |       7,248,745 |   +5.4% |
-| toHex8String       |  3,395,057 |       2,408,962 |  +40.9% |
-| manipulation chain |    577,222 |         496,450 |  +16.3% |
+| CSS4 RGB           |    980,388 |         866,863 |  +13.1% |
+| hex                |    896,762 |         798,627 |  +12.3% |
+| named color        |    848,193 |         300,150 | +182.6% |
+| HSL                |    758,835 |         720,900 |   +5.3% |
+| HWB                |    670,674 |         540,870 |  +24.0% |
+| RGB object         |  1,931,297 |       1,603,342 |  +20.5% |
+| HSV object         |  1,808,694 |       1,513,706 |  +19.5% |
+| HWB object         |  1,618,162 |       1,434,676 |  +12.8% |
+| HSL object         |  1,614,834 |       1,506,750 |   +7.2% |
+| toHsv              | 20,791,414 |      18,150,299 |  +14.6% |
+| toHwb              | 19,823,157 |      18,632,765 |   +6.4% |
+| toRgb              | 18,639,158 |      16,587,263 |  +12.4% |
+| toHsl              | 18,213,293 |      19,127,804 |   -4.8% |
+| toRgbString        |  8,926,100 |       7,630,777 |  +17.0% |
+| toHslString        |  8,648,890 |       8,309,214 |   +4.1% |
+| toString           |  7,667,132 |       6,965,231 |  +10.1% |
+| toHex8String       |  3,410,668 |       2,308,835 |  +47.7% |
+| manipulation chain |    536,582 |         462,475 |  +16.0% |
 
 <!-- BENCHMARK:END -->
 

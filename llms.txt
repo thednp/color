@@ -14,6 +14,24 @@ clamped. Object literals with `{ l, a, b }` default to OKLab and `{ l, c, h }`
 default to OKLCH; include `format: "lab"` or `format: "lch"` for CIE objects.
 Public TypeScript types are exported from the package entry point.
 
+## Installation
+
+```sh
+npm install @thednp/color
+```
+
+```sh
+pnpm add @thednp/color
+```
+
+```sh
+bun add @thednp/color
+```
+
+```sh
+vp add @thednp/color
+```
+
 ## Documentation
 
 - [README](README.md): Installation summary, documentation links, benchmarks, and project background.
@@ -37,7 +55,7 @@ Public TypeScript types are exported from the package entry point.
 - [Benchmarks](bench/color.bench.ts): Performance comparisons against the vendored baseline.
 - [Benchmark baseline](bench/fixtures/index.mjs): ESM bundle built from `@thednp/color@1.0.14`.
 - [Benchmark baseline source map](bench/fixtures/index.mjs.map): Source map for the baseline bundle.
-- [Benchmark updater](scripts/update-bench.mjs): Updates the README benchmark section.
+- [Benchmark updater](bench/fixtures/update-bench.mjs): Updates the README benchmark section.
 - [Color fixtures](test/fixtures/sampleWebcolors.ts): Named web-color reference expectations.
 
 ## Development

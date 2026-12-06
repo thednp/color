@@ -1,8 +1,3 @@
-/*!
-* Color ESM v2.0.1 (http://github.com/thednp/color)
-* Copyright 2022-2026 © thednp
-* Licensed under MIT (https://github.com/thednp/color/blob/main/LICENSE)
-*/
 // src/util/nonColors.ts
 /**
 * A list of explicit default non-color values.
@@ -791,20 +786,18 @@ const START_MATCH = "(?:[\\s|\\(\\s|\\s\\(\\s]+)?";
 const END_MATCH = "(?:[\\s|\\)\\s]+)?";
 /** Legacy comma, pipe, or whitespace separator. */
 const SEP = "(?:[,|\\s]+)";
+/** Optional legacy separator, including a CSS4 alpha slash. */
+const SEP2 = "(?:[,|\\/\\s]*)?";
 /** Parentheses and commas are optional; whitespace may replace separators. */
-const PERMISSIVE_MATCH = `${START_MATCH}(${CSS_UNIT2})${SEP}(${CSS_UNIT})${SEP}(${CSS_UNIT})(?:[,|\\/\\s]*)?(${CSS_UNIT})?${END_MATCH}`;
-/** CSS Color 4 number-or-percentage pattern. */
-const CSS_COLOR_NUMBER = `[-+]?(?:\\d+\\.?\\d*|\\.\\d+)%?`;
-/** CSS Color 4 number-or-angle pattern. */
-const CSS_COLOR_ANGLE = `[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:${ANGLES})?`;
-/** Three whitespace-separated components with optional CSS Color 4 alpha. */
-const OKLAB_ARGUMENTS = `\\s*(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})(?:\\s*\\/\\s*(${CSS_COLOR_NUMBER}))?\\s*`;
-/** OKLCH arguments; the hue accepts an angle unit. */
-const OKLCH_ARGUMENTS = `\\s*(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_NUMBER})\\s+(${CSS_COLOR_ANGLE})(?:\\s*\\/\\s*(${CSS_COLOR_NUMBER}))?\\s*`;
-/** Three whitespace-separated CIE Lab components with optional alpha. */
-const LAB_ARGUMENTS = OKLAB_ARGUMENTS;
-/** CIE LCH arguments; the hue accepts an angle unit. */
-const LCH_ARGUMENTS = OKLCH_ARGUMENTS;
+const PERMISSIVE_MATCH = `${START_MATCH}(${CSS_UNIT2})${SEP}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP2}(${CSS_UNIT})?${END_MATCH}`;
+/** Permissive CIE Lab / OKLab arguments; parens, commas, and alpha separator are optional. */
+const LAB_ARGUMENTS = `${START_MATCH}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP2}(${CSS_UNIT})?${END_MATCH}`;
+/** Permissive CIE LCH / OKLCH arguments; the hue accepts an angle unit. */
+const LCH_ARGUMENTS = `${START_MATCH}(${CSS_UNIT})${SEP}(${CSS_UNIT})${SEP}(${CSS_ANGLE})${SEP2}(${CSS_UNIT})?${END_MATCH}`;
+/** OKLab arguments share the permissive Lab pattern. */
+const OKLAB_ARGUMENTS = LAB_ARGUMENTS;
+/** OKLCH arguments share the permissive LCH pattern. */
+const OKLCH_ARGUMENTS = LCH_ARGUMENTS;
 /** Named regular expressions used by the public parser and color utilities. */
 const matchers = {
 	/** Generic CSS unit matcher. */
@@ -837,14 +830,14 @@ const matchers = {
 	hex4: /^#?([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
 	/** Eight-digit hexadecimal matcher. */
 	hex8: /^#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/,
-	/** CSS Color 4 CIE Lab matcher. */
-	lab: new RegExp(`^lab\\(${LAB_ARGUMENTS}\\)`),
-	/** CSS Color 4 CIE LCH matcher. */
-	lch: new RegExp(`^lch\\(${LCH_ARGUMENTS}\\)`),
-	/** CSS Color 4 OKLab matcher. */
-	oklab: new RegExp(`oklab\\(${OKLAB_ARGUMENTS}\\)`),
-	/** CSS Color 4 OKLCH matcher. */
-	oklch: new RegExp(`oklch\\(${OKLCH_ARGUMENTS}\\)`)
+	/** Permissive CSS Color 4 CIE Lab matcher. */
+	lab: new RegExp(`^lab${LAB_ARGUMENTS}`),
+	/** Permissive CSS Color 4 CIE LCH matcher. */
+	lch: new RegExp(`^lch${LCH_ARGUMENTS}`),
+	/** Permissive CSS Color 4 OKLab matcher. */
+	oklab: new RegExp(`^oklab${OKLAB_ARGUMENTS}`),
+	/** Permissive CSS Color 4 OKLCH matcher. */
+	oklch: new RegExp(`^oklch${OKLCH_ARGUMENTS}`)
 };
 // src/util/isNonColor.ts
 /**
@@ -2128,7 +2121,7 @@ const roundTo = (value, decimals = 5) => {
 	return Math.round((value + Number.EPSILON) * factor) / factor;
 };
 // package.json
-var version = "2.0.1";
+var version = "2.0.2";
 // src/index.ts
 /**
 * A mutable color value with parsing, conversion, formatting, and manipulation

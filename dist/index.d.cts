@@ -1,8 +1,3 @@
-/*!
-* Color CJS v2.0.1 (http://github.com/thednp/color)
-* Copyright 2022-2026 © thednp
-* Licensed under MIT (https://github.com/thednp/color/blob/main/LICENSE)
-*/
 /**
  * Rounds a color component to an integer.
  *

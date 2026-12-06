@@ -34,7 +34,7 @@ the original color must remain unchanged.
 - `bench/color.bench.ts`: benchmark comparisons against the vendored baseline.
 - `bench/fixtures/index.mjs`: ESM bundle built from `@thednp/color@1.0.14`.
 - `bench/fixtures/index.mjs.map`: matching source map for the baseline bundle.
-- `scripts/update-bench.mjs`: README benchmark section updater.
+- `bench/fixtures/update-bench.mjs`: README benchmark section updater.
 - `experiments/`: local browser experiments, specifications, and planning
   notes; not library source.
 - `wiki/`: linked user documentation for usage and the public API.
@@ -123,6 +123,37 @@ diagnostics.
 - Never remove or weaken failing tests merely to make validation pass.
 - Do not modify the generated Vite+ section by hand; `vp config` owns the
   content between its markers. Keep project-specific guidance outside them.
+
+## Publish Check
+
+Before publishing or tagging a release, verify all of the following:
+
+- **No `istanbul ignore` comments in dist:** Grep `dist/` for `istanbul ignore`
+  comments. Instrumented coverage scaffolding must not ship to consumers.
+- **Wiki, README, AGENTS.md, and llms.txt are current:** Public API changes,
+  new methods, changed options, or renamed exports must be reflected in
+  `wiki/USAGE.md`, `wiki/QUICKSTART.md`, `README.md`, `AGENTS.md`, and
+  `llms.txt`.
+- **package.json version and dependencies:** Confirm `package.json` version was
+  bumped (e.g. `2.0.1` → `2.0.2` or `2.1.0`) and that `devDependencies` contain
+  only intended packages. Vitest is provided by Vite+ via `vite-plus/test`;
+  `@vitest/ui` and direct `vitest` are not project dependencies.
+- **All tests pass with 100% coverage:** `vp test` passes and Istanbul reports
+  no uncovered statements, branches, functions, or lines.
+- **CI workflows are up to date:** `.github/workflows/ci.yml` matches the
+  project tooling. Vite+ is installed via `voidzero-dev/setup-vp`, `vp check`,
+  `vp test`, and `vp pack` are used, and Deno tooling is absent. Playwright
+  install/usage appears in CI only if `@playwright/test` or
+  `@vitest/browser-playwright` is a direct dependency in `package.json`; it
+  must not be installed otherwise.
+- **No Deno tooling:** No `deno fmt`, `deno lint`, `deno test`, or
+  `denoland/setup-deno` references remain anywhere in the repo.
+- **README.md installation section:** Install commands are listed in this exact
+  order: `npm install`, `pnpm add`, `bun add`, `vp add`.
+- **Banner placement:** Only the IIFE/UMD format gets a comment banner in
+  `vite.config.ts` `pack` options. ESM and CJS formats do not include a banner.
+- **Build and smoke test:** `vp build` succeeds and the built artifacts load in
+  IIFE, ESM, and CommonJS.
 
 <!--VITE PLUS START-->
 

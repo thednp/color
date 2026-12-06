@@ -110,7 +110,31 @@ test("Lab - handles CIE Lab near-black transfer branches", () => {
   expect(black.toLab().b).toBeCloseTo(0, 5);
 });
 
-test("Lab and LCH - reject legacy comma syntax", () => {
-  expect(new Color("lab(50, 10, -10)").ok).toBe(false);
-  expect(new Color("lch(50, 20, 40)").ok).toBe(false);
+test("Lab and LCH - accept permissive syntax like other formats", () => {
+  const comma = new Color("lab(50, 10, -10)");
+  expect(comma.ok).toBe(true);
+  expect(comma.format).toBe("lab");
+
+  const spaced = new Color("lab 50 10 -10");
+  expect(spaced.ok).toBe(true);
+  expect(spaced.toRgb()).toEqual(comma.toRgb());
+
+  const spaceAlpha = new Color("lab(50 10 -10 0.5)");
+  expect(spaceAlpha.ok).toBe(true);
+  expect(spaceAlpha.toRgb().a).toBe(0.5);
+
+  const commaAlpha = new Color("lch(50, 20, 40, 0.25)");
+  expect(commaAlpha.ok).toBe(true);
+  expect(commaAlpha.format).toBe("lch");
+  expect(commaAlpha.toRgb().a).toBe(0.25);
+  expect(commaAlpha.toRgb()).toEqual(new Color("lch(50 20 40 / 25%)").toRgb());
+
+  const angle = new Color("lch(50 20 0.5turn)");
+  expect(angle.ok).toBe(true);
+  expect(angle.toRgb()).toEqual(new Color("lch(50 20 180deg)").toRgb());
+});
+
+test("Lab and LCH - reject garbage-prefixed strings", () => {
+  expect(new Color("xlab(50 10 -10)").ok).toBe(false);
+  expect(new Color("xlch(50 20 40)").ok).toBe(false);
 });

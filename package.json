@@ -1,6 +1,6 @@
 {
   "name": "@thednp/color",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "🎨 Fast color conversion tool",
   "keywords": [
     "color",
@@ -25,6 +25,7 @@
   "source": "./src/index.ts",
   "files": [
     "dist",
+    "wiki",
     "README.md",
     "AGENTS.md",
     "CLAUDE.md",
@@ -49,9 +50,9 @@
     "pre-test": "vpr clean-coverage",
     "test": "vpr pre-test && vp test",
     "test:watch": "vpr pre-test && vp test watch",
-    "bench": "vpr build && vp test bench --run --reporter=json --outputFile=bench/results.json && vpx scripts/update-bench.mjs",
+    "bench": "vpr build && vp test bench --run --reporter=json --outputFile=bench/results.json && vpx bench/fixtures/update-bench.mjs",
     "dev": "vpx vite serve experiments --port 3000",
-    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vp check",
+    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vp check --fix",
     "clean-coverage": "rm -rf coverage .nyc_output",
     "format": "vp fmt src",
     "lint": "vpr lint:types && vpr lint:ts",

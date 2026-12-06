@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import ColorModule from "@thednp/color";
+import ColorModule from "../dist/index.mjs";
 
 // The fixture is the published ESM bundle from @thednp/color@1.0.14. Import it
 // dynamically so the benchmark can use it without keeping a vulnerable or

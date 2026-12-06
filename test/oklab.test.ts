@@ -116,7 +116,26 @@ test("OKLab and OKLCH - format modern strings", () => {
   expect(new Color("#ff0000", "oklch").toString()).toBe("oklch(0.62796 0.25768 29.23389deg)");
 });
 
-test("OKLab and OKLCH - reject legacy comma syntax", () => {
-  expect(new Color("oklab(0.5, 0.1, -0.1)").ok).toBe(false);
-  expect(new Color("oklch(0.5, 0.1, 30)").ok).toBe(false);
+test("OKLab and OKLCH - accept permissive syntax like other formats", () => {
+  const comma = new Color("oklab(0.5, 0.1, -0.1)");
+  expect(comma.ok).toBe(true);
+  expect(comma.format).toBe("oklab");
+
+  const spaced = new Color("oklab 0.5 0.1 -0.1");
+  expect(spaced.ok).toBe(true);
+  expect(spaced.toRgb()).toEqual(comma.toRgb());
+
+  const spaceAlpha = new Color("oklch(0.5 0.2 30 0.5)");
+  expect(spaceAlpha.ok).toBe(true);
+  expect(spaceAlpha.toRgb().a).toBe(0.5);
+  expect(spaceAlpha.toRgb()).toEqual(new Color("oklch(0.5 0.2 30 / 50%)").toRgb());
+
+  const angle = new Color("oklch(0.5 0.2 0.25turn)");
+  expect(angle.ok).toBe(true);
+  expect(angle.toRgb()).toEqual(new Color("oklch(0.5 0.2 90)").toRgb());
+});
+
+test("OKLab and OKLCH - reject garbage-prefixed strings", () => {
+  expect(new Color("xoklab(0.5 0.1 -0.1)").ok).toBe(false);
+  expect(new Color("notoklch(0.5 0.2 30)").ok).toBe(false);
 });

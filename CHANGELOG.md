@@ -5,6 +5,41 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.2] - 2026-12-06
+
+### Added
+
+- Added publish check section to `AGENTS.md` covering `istanbul ignore` checks,
+  documentation sync, package version/dependency verification, 100% test
+  coverage, CI workflow review, Deno tooling absence, README installation order,
+  IIFE-only banner placement, and build/smoke verification.
+- Added installation commands (`npm install`, `pnpm add`, `bun add`, `vp add`)
+  to `README.md` and `llms.txt`.
+
+### Changed
+
+- Updated TypeScript to `7.1.0-beta` for the supported declaration generator.
+- Enabled `declaration` and `declarationMap` in `tsconfig.json`.
+- Made `lab()`, `lch()`, `oklab()`, and `oklch()` string parsing as permissive
+  as the RGB-family matchers: optional parentheses, comma or whitespace
+  separators, and comma/whitespace/slash alpha.
+- Increased benchmark sampling time for more stable results.
+- Benchmark suite now compares the built `dist/index.mjs` bundle against the
+  vendored 1.0.14 baseline, so cross-module call overhead in the test runner no
+  longer skews conversion benchmarks.
+- Excluded generated `dist/` output from formatting and lint checks.
+- Converted Chai property assertions in tests to explicit equality assertions.
+
+### Fixed
+
+- Resolved parser performance regressions for CSS4 RGB, HEX, HSL, and HWB.
+- Resolved conversion/formatting regressions for `toHsl`, `toHsv`, `toHwb`, and
+  `toHslString` by benchmarking the bundled output instead of source modules.
+- Added alpha-aware HSL, HSV, and HWB conversion helpers so public conversions
+  return their final objects without intermediate allocations.
+- Anchored the `oklab` and `oklch` matchers so garbage-prefixed strings such as
+  `xoklab(0.5 0.1 -0.1)` no longer parse as valid colors.
+
 ## [2.0.1] - 2026-12-04
 
 ### Changed
@@ -45,7 +80,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added repeatable benchmark comparisons through `vpr bench`.
 - Added the vendored `@thednp/color@1.0.14` ESM baseline and source map at
   `bench/fixtures/`.
-- Added `scripts/update-bench.mjs` to update the README benchmark section
+- Added `bench/fixtures/update-bench.mjs` to update the README benchmark section
   after every benchmark run.
 - Added compatibility guardrail tests for parsing, conversion, formatting,
   manipulation, invalid input, and web-color lookup behavior.

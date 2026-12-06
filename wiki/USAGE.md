@@ -32,6 +32,13 @@ new Color("oklab(0.62796 0.22486 0.12585 / 50%)");
 new Color("oklch(0.62796 0.25768 29.23389deg / 50%)");
 ```
 
+Like the RGB-family functions, all functional notations are parsed
+permissively: parentheses and separators are optional, components may be
+comma- or whitespace-separated, and alpha may follow a comma, whitespace, or
+`/` (`lab(54.29 80.8 69.89 / 0.5)`, `lch(54.29, 106.84, 40.86deg, 0.5)`,
+`oklab 0.628 0.225 0.126`). Hue components in `lch()`/`oklch()` accept `deg`,
+`rad`, `grad`, and `turn` units.
+
 Invalid input produces a `Color` with `ok: false` and normalized black values.
 
 ### Object Inputs

@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const currentDir = dirname(fileURLToPath(import.meta.url));
-const projectRoot = resolve(currentDir, "..");
+const projectRoot = resolve(currentDir, "..", "..");
 const reportPath = resolve(projectRoot, "bench/results.json");
 const readmePath = resolve(projectRoot, "README.md");
 const startMarker = "<!-- BENCHMARK:START -->";

@@ -5,13 +5,6 @@ import pkg from "./package.json" with { type: "JSON" };
 const NAME = "Color";
 
 const year = new Date().getFullYear();
-const publishYear = 2022;
-const years = year > publishYear ? publishYear + "-" + year : year;
-const banner = `/*!
-* Color $package v${pkg.version} (${pkg.homepage})
-* Copyright ${years} © ${pkg.author}
-* Licensed under MIT (https://github.com/thednp/color/blob/main/LICENSE)
-*/`;
 const miniBanner = `/*! Color $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
 
 export default defineConfig({
@@ -70,7 +63,6 @@ export default defineConfig({
     {
       format: "esm",
       platform: "neutral",
-      banner: banner.replace("$package", "ESM"),
       entry: resolve(__dirname, "src/index.ts"),
       target: "esnext",
       sourcemap: true,
@@ -91,7 +83,6 @@ export default defineConfig({
     {
       format: "cjs",
       platform: "node",
-      banner: banner.replace("$package", "CJS"),
       entry: resolve(__dirname, "src/index.ts"),
       target: "esnext",
       sourcemap: true,
