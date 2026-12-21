@@ -54,20 +54,15 @@
     "clean-coverage": "rm -rf coverage .nyc_output",
     "test": "vpr pre-test && vp test",
     "test:watch": "vpr pre-test && vp test watch",
-    "format": "vp fmt src test",
-    "lint": "vpr lint:types && vpr lint:ts",
-    "lint:ts": "vp lint src",
-    "lint:types": "tsc --noEmit",
-    "fix:ts": "vp lint src --fix",
     "build": "vp pack",
-    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vp check --fix",
-    "bench": "vpr build && vp test bench --run --reporter=json --outputFile=bench/results.json && vpx bench/fixtures/update-bench.mjs",
+    "prepublishOnly": "vp up --latest && vp pack && vp check --fix",
+    "bench": "vp pack && vp test bench --run --reporter=json --outputFile=bench/results.json && vpx bench/fixtures/update-bench.mjs",
     "dev": "vpx vite serve experiments --port 3000"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@vitest/coverage-istanbul": "catalog:",
-    "typescript": "7.1.0-beta",
+    "typescript": "7.1.2",
     "vite-plus": "catalog:"
   }
 }
