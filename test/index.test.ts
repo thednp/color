@@ -1,7 +1,7 @@
 import { expect, test } from "vite-plus/test";
 import Color from "~/index";
 import roundPart from "~/util/roundPart";
-import sampleWebcolors from "./fixtures/sampleWebcolors";
+import sampleWebcolors from "./fixtures/sampleWebcolors.ts";
 
 test("Test Init - no parameter, returns default value", () => {
   const color = new Color();

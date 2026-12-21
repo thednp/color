@@ -21,7 +21,6 @@ on:
       - pnpm-workspace.yaml
       - tsconfig.json
       - vite.config.ts
-      - vitest.config.ts
       - .github/codeql/codeql-config.yml
       - .github/workflows/codeql.yml
   pull_request:
@@ -34,7 +33,6 @@ on:
       - pnpm-workspace.yaml
       - tsconfig.json
       - vite.config.ts
-      - vitest.config.ts
       - .github/codeql/codeql-config.yml
       - .github/workflows/codeql.yml
 

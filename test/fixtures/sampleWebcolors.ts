@@ -1,4 +1,4 @@
-import { type HSVA } from "../../src/interface/hsva";
+import { type HSVA } from "../../src/interface/hsva.ts";
 
 const sampleWebcolors: {
   name: string;

@@ -12,7 +12,6 @@ on:
       - pnpm-workspace.yaml
       - tsconfig.json
       - vite.config.ts
-      - vitest.config.ts
       - .github/workflows/ci.yml
   pull_request:
     branches:
@@ -25,33 +24,27 @@ on:
       - pnpm-workspace.yaml
       - tsconfig.json
       - vite.config.ts
-      - vitest.config.ts
       - .github/workflows/ci.yml
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     name: Test on Node
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Vite+
         uses: voidzero-dev/setup-vp@v1.21.2
         with:
-          node-version: "24"
+          node-version: "26"
           cache: true
 
       - name: Check formatting, lint, and types
         run: vp check
 
-      - name: Build package
+      - name: Build
         run: vp pack
 
-      - name: Run tests with coverage
+      - name: Test
         run: vp test
-
-      - name: Upload coverage report to Coveralls
-        uses: coverallsapp/github-action@master
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}

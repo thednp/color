@@ -1,8 +1,6 @@
 {
-  // https://janessagarrow.com/blog/typescript-and-esbuild/
   "compilerOptions": {
     "lib": ["DOM", "ESNext", "DOM.Iterable"],
-    //  "types": ["vite", "vite/client", "cypress"],
     "module": "ESNext",
     "target": "ESNext",
     "moduleResolution": "Bundler",
@@ -24,6 +22,7 @@
     "allowSyntheticDefaultImports": true,
     "noEmit": true,
     "checkJs": true,
+    "skipLibCheck": true,
     "paths": {
       "~/*": ["./src/*"]
     }

@@ -12,20 +12,19 @@ export default defineConfig({
     "*": "vp check --fix",
   },
   fmt: {
-    ignorePatterns: ["bench/fixtures/**", "dist/**"],
+    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**"],
   },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
-    ignorePatterns: ["bench/fixtures/**", "dist/**"],
+    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**"],
     options: { typeAware: true, typeCheck: true },
   },
   test: {
     // Vitest v4 compatibility: preserve mock call history.
-    // Remove after tests no longer rely on calls from setup or earlier tests.
     // https://viteplus.dev/guide/vitest-v5#remove-unneeded-compatibility-settings
-    // https://vitest.dev/guide/migration/#clearmocks-is-enabled-by-default
     clearMocks: false,
+    environment: "node",
     coverage: {
       provider: "istanbul",
       reporter: ["html", "text", "lcov"],
@@ -41,7 +40,7 @@ export default defineConfig({
   },
   pack: [
     {
-      // IIFE
+      // IIFE (banner only on this format)
       format: "iife",
       banner: miniBanner.replace("$package", "IIFE"),
       entry: resolve(__dirname, "src/index.ts"),
@@ -50,7 +49,7 @@ export default defineConfig({
         entryFileNames: "index.js",
         comments: false,
         globals: {
-          "@thednp/color": NAME,
+          [pkg.name]: NAME,
         },
       },
       platform: "browser",
@@ -75,29 +74,10 @@ export default defineConfig({
         codeSplitting: false,
         comments: { legal: true, annotation: true, jsdoc: true },
         globals: {
-          "@thednp/color": NAME,
+          [pkg.name]: NAME,
         },
       },
     },
-    // CJS
-    {
-      format: "cjs",
-      platform: "node",
-      entry: resolve(__dirname, "src/index.ts"),
-      target: "esnext",
-      sourcemap: true,
-      dts: {
-        sourcemap: true,
-        sideEffects: false,
-      },
-      outExtensions: () => ({ js: ".cjs", dts: ".d.cts" }),
-      outputOptions: {
-        codeSplitting: false,
-        comments: { legal: true, annotation: true, jsdoc: true },
-        globals: {
-          "@thednp/color": NAME,
-        },
-      },
-    },
+    // No CJS build: packages are ESM-only (plus the IIFE browser bundle).
   ],
 });
